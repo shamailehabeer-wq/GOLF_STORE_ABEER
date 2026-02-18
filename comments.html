@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج التعليقات</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #093d09;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        section {
+            padding: 2rem;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .comments-section {
+            margin-top: 30px;
+        }
+
+        .comment {
+            background-color: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .comment-text {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>التعليقات</h1>
+</header>
+
+<section>
+    <div class="form-container">
+        <h2>أضف تعليقك</h2>
+        <form id="comment-form">
+            <label for="name">الاسم الكامل:</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+
+            <label for="comment">التعليق:</label>
+            <textarea id="comment" name="comment" rows="4" required placeholder="أدخل تعليقك هنا..."></textarea>
+
+            <button type="submit">إرسال التعليق</button>
+        </form>
+    </div>
+
+
+</section>
+
+<script>
+    document.getElementById('comment-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const commentText = document.getElementById('comment').value;
+
+        const commentElement = document.createElement('div');
+        commentElement.classList.add('comment');
+
+        commentElement.innerHTML = `
+            <div class="comment-author">${name}</div>
+            <div class="comment-text">${commentText}</div>
+        `;
+
+        
+        document.getElementById('comments-section').appendChild(commentElement);
+
+        document.getElementById('name').value = '';
+        document.getElementById('comment').value = '';
+    });
+</script>
+
+</body>
+</html>

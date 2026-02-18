@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #093d09;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        section {
+            padding: 2rem;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .success-message {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>اتصل بنا</h1>
+</header>
+
+<section>
+    <div class="form-container">
+        <h2>نموذج الاتصال</h2>
+        <form id="contact-form">
+            <label for="name">الاسم الكامل:</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+
+            <label for="email">البريد الإلكتروني:</label>
+            <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+
+            <label for="subject">الموضوع:</label>
+            <input type="text" id="subject" name="subject" required placeholder="أدخل الموضوع">
+
+            <label for="message">الرسالة:</label>
+            <textarea id="message" name="message" rows="4" required placeholder="أدخل رسالتك هنا..."></textarea>
+
+            <button type="submit">إرسال الرسالة</button>
+        </form>
+
+        <div id="success-message" class="success-message" style="display: none;">
+            تم إرسال رسالتك بنجاح! سنتواصل معك في أقرب وقت.
+        </div>
+    </div>
+</section>
+
+<script>
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+
+        document.querySelector('.form-container').style.display = 'none';
+        document.getElementById('success-message').style.display = 'block';
+
+    });
+</script>
+
+</body>
+</html>

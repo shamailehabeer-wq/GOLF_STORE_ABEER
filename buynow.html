@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز في المنتجع</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #093d09;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        section {
+            padding: 2rem;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .success-message {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>حجز في المنتجع</h1>
+</header>
+
+<section>
+    <div class="form-container">
+        <h2>نموذج حجز</h2>
+        <form id="booking-form">
+            <label for="name">الاسم الكامل</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+
+            <label for="phone">رقم الهاتف</label>
+            <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك">
+
+            <label for="package">اختار الحزمة</label>
+            <select id="package" name="package" required>
+                <option value="summer-package">حزمة خمس جولات</option>
+                <option value="weekend-package">حزمه الجوله الثلاثيه</option>
+                <option value="adventure-package">حزمه استراحه استجمام</option>
+            </select>
+
+            <label for="check-in">تاريخ الوصول</label>
+            <input type="date" id="check-in" name="check-in" required>
+
+            <label for="check-out">تاريخ المغادرة</label>
+            <input type="date" id="check-out" name="check-out" required>
+
+            <label for="message">ملاحظات إضافية:</label>
+            <textarea id="message" name="message" rows="4" placeholder="أضف أي ملاحظات هنا..."></textarea>
+
+            <button type="submit">إتمام الحجز</button>
+        </form>
+
+        <div id="success-message" class="success-message" style="display: none;">
+            تم الحجز بنجاح , سنتواصل معك قريباً لتأكيد الحجز
+        </div>
+    </div>
+</section>
+
+<script>
+    document.getElementById('booking-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+      
+        document.querySelector('.form-container').style.display = 'none';
+
+
+        document.getElementById('success-message').style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
